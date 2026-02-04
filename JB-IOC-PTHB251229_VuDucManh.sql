@@ -226,9 +226,39 @@ where r.room_area>30;
 
 select * from roombooked_30sqm; --checks data
 --S5///Stored Procedure
+	--C19
+create or replace procedure add_customer(
+    p_customer_id int,
+    p_customer_full_name varchar(255),
+    p_customer_email varchar(255),
+    p_customer_phone varchar(20),
+    p_customer_address text
+)
+language plpgsql
+as $$
+begin
+    insert into customer(customer_id, customer_full_name, customer_email, customer_phone, customer_address)
+    values (p_customer_id, p_customer_full_name, p_customer_email, p_customer_phone, p_customer_address);
+end;
+$$;
 
+	-- test C19
+call add_customer('C006','Trần Đức An','ducan.tran@techmaster.edu.vn','0381251107','Phường Trà Lý, TP Thái Bình, Hưng Yên');
 
+	--C20
+create or replace procedure add_payment(
+	p_booking_id int,
+	p_payment_method varchar(50),
+	p_payment_amount decimal(10, 2),
+	p_payment_date date
+)
+language plpgsql
+as $$
+begin
+	insert into payment(booking_id, payment_method, payment_amount, payment_date)
+	values (p_booking_id, p_payment_method, p_payment_amount, p_payment_date);
+end;
+$$;
 
-
-
-
+	-- test C20
+call add_payment(1,'Cash',400.0,'2025-03-05');
